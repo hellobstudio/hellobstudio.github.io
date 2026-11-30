@@ -122,6 +122,19 @@ h1, h2, h3, .logo { font-family: var(--serif); }
 .band .sub { margin: .5rem 0 0; font-size: 1.15rem; max-width: 40rem; color: rgba(255, 255, 255, .92); }
 .page { padding-block: 2.5rem 4.5rem; }
 
+/* Szűrők */
+.filters { display: grid; gap: .65rem; margin-bottom: 1.75rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips button { font: inherit; font-weight: 650; font-size: .95rem; min-height: var(--tap); padding: 0 1.05rem; border-radius: 999px; cursor: pointer;
+  background: #fff; color: var(--g700); border: 1.5px solid var(--g300); display: inline-flex; align-items: center; gap: .45rem; }
+.chips button:hover { background: var(--g100); border-color: var(--g500); }
+.chips button[aria-pressed="true"] { background: var(--g500); border-color: var(--g500); color: #fff; }
+.chips small { font-size: .78rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: var(--g100); color: var(--g700); }
+.chips button[aria-pressed="true"] small { background: var(--g700); color: #fff; }
+.sub-chips { padding-left: .9rem; border-left: 3px solid var(--g300); }
+.sub-chips button { min-height: 2.4rem; font-size: .9rem; }
+.empty { grid-column: 1 / -1; background: var(--g100); color: var(--g700); border-radius: var(--r); padding: 1.5rem; margin: 0; font-weight: 600; }
+
 /* Appok */
 .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.5rem; }
 .app { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; background: #fff; box-shadow: 0 1px 0 var(--line); }
@@ -131,7 +144,9 @@ h1, h2, h3, .logo { font-family: var(--serif); }
 .app .body { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
 .app h3 { font-size: 1.45rem; margin: 0; }
 .app p { margin: 0; }
-.status { align-self: start; font-size: .82rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; background: #fff4d6; color: #7a5300; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tag { font-size: .82rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; background: var(--g100); color: var(--g700); }
+.status { font-size: .82rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; background: #fff4d6; color: #7a5300; }
 .status.live { background: var(--das-tint); color: var(--das); }
 .meta { font-size: .9rem; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .9rem; }
