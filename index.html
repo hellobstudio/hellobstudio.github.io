@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monormatika</title>
+  <meta name="description" content="Monormatika – kis appok tanuláshoz és a hétköznapokhoz. Kleine Apps fürs Lernen und den Alltag.">
+  <!-- Search Console: <meta name="google-site-verification" content="..."> -->
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/apps.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="w bar">
+      <a class="logo" href="#home">Monor<span>matika</span></a>
+      <nav class="tabs" role="tablist">
+        <a role="tab" class="t-home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-t="tabHome"></span></a>
+        <a role="tab" class="t-apps" href="#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-t="tabApps"></span></a>
+        <a role="tab" class="t-contact" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><span data-t="tabContact"></span></a>
+      </nav>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Language / Sprache / Nyelv">
+          <button data-lang="hu" lang="hu">HU</button>
+          <button data-lang="de" lang="de">DE</button>
+          <button data-lang="en" lang="en">EN</button>
+        </div>
+        <div class="seg size" role="group" aria-label="Text size">
+          <button data-size="0" aria-label="100%">A</button>
+          <button data-size="1" aria-label="115%">A</button>
+          <button data-size="2" aria-label="135%">A</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- KEZDŐLAP -->
+    <section id="home" role="tabpanel">
+      <div class="board">
+        <div class="w hero">
+          <div>
+            <h1 data-t="hero"></h1>
+            <p class="lead" data-t="lead"></p>
+            <div class="cta">
+              <a class="btn chalk" href="#apps" data-t="seeApps"></a>
+              <a class="btn line" href="#contact" data-t="writeMe"></a>
+            </div>
+          </div>
+          <figure class="frame" data-mono="M">
+            <img id="photo" alt="">
+          </figure>
+        </div>
+        <div class="doodles" aria-hidden="true">
+          <span class="d-der">der</span><span class="d-die">die</span><span class="d-das">das</span>
+        </div>
+        <div class="tray" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      </div>
+
+      <div class="w">
+        <ul class="facts">
+          <li class="c-das"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9.5 10.5V9a2.5 2.5 0 0 1 5 0v1.5M9 10.5h6v4H9z"/></svg></span><h2 data-t="f1t"></h2><p data-t="f1"></p></li>
+          <li class="c-die"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><h2 data-t="f2t"></h2><p data-t="f2"></p></li>
+          <li class="c-der"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="m14.5 6.5 3 3"/></svg></span><h2 data-t="f3t"></h2><p data-t="f3"></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- APPOK -->
+    <section id="apps" role="tabpanel" hidden>
+      <div class="band b-apps"><div class="w"><h1 class="title" data-t="tabApps"></h1></div></div>
+      <div class="w page">
+        <div class="apps" id="app-list"></div>
+      </div>
+    </section>
+
+    <!-- KAPCSOLAT -->
+    <section id="contact" role="tabpanel" hidden>
+      <div class="band b-contact"><div class="w"><h1 class="title" data-t="tabContact"></h1><p class="sub" data-t="contactLead"></p></div></div>
+      <div class="w page">
+        <div class="contact">
+          <form id="contact-form" class="card" method="POST">
+            <p id="thanks" class="thanks" role="status" data-t="fThanks" hidden></p>
+            <label><span data-t="fName"></span><input name="name" autocomplete="name" required></label>
+            <label><span data-t="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span data-t="fMsg"></span><textarea name="message" rows="7" required></textarea></label>
+            <label class="check"><input type="checkbox" required><span data-t="fConsent"></span></label>
+            <input type="hidden" name="_subject">
+            <input type="hidden" name="_replyto">
+            <input type="hidden" name="_next">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+            <button class="btn send" type="submit"><span data-t="fSend"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3-7.5z"/></svg></button>
+          </form>
+
+          <aside class="legal">
+            <h2 data-t="legalTitle"></h2>
+            <dl>
+              <dt data-t="lName"></dt><dd data-s="name"></dd>
+              <dt data-t="lForm"></dt><dd data-t="form"></dd>
+              <dt data-t="lAddress"></dt><dd data-s="address"></dd>
+              <dt data-t="lEmail"></dt><dd><a data-mail href="#"></a></dd>
+              <dt data-t="lPhone"></dt><dd data-s="phone"></dd>
+              <dt data-t="lTax"></dt><dd data-s="taxNumber"></dd>
+              <dt data-t="lVat"></dt><dd data-s="euVat"></dd>
+              <dt data-t="lReg"></dt><dd data-s="registry"></dd>
+              <dt data-t="lHost"></dt><dd>GitHub Pages</dd>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="w">
+      <span class="logo small">Monor<span>matika</span></span>
+      <span>© <span id="year"></span> <span data-s="name"></span></span>
+      <a href="privacy.html" data-keep data-t="sitePrivacy"></a>
+    </div>
+  </footer>
+</body>
+</html>
