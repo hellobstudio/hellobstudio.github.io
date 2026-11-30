@@ -25,7 +25,7 @@ const T = {
     f1t: "Adat nem megy ki", f1: "Minden a telefonodon marad. Nincs szerver, nincs fiók.",
     f2t: "Nincs reklám", f2: "Nincs követés, nincs reklámprofil, nincs felesleges engedély.",
     f3t: "Tanári szemmel", f3: "AI-jal fejlesztve, de minden appot én tervezek, tesztelek és tartok karban.",
-    live: "Elérhető", dev: "Készül", play: "Google Play", privacy: "Adatvédelem",
+    fAll: "Mind", fAllSubj: "Minden tantárgy", fEmpty: "Ebben a kategóriában még nincs alkalmazás.", fLabel: "Szűrés", live: "Elérhető", dev: "Készül", play: "Google Play", privacy: "Adatvédelem",
     contactLead: "Kérdés, hibajelzés vagy ötlet? Írj magyarul, németül vagy angolul.",
     fName: "Név", fEmail: "E-mail-címed", fMsg: "Üzenet", fSend: "Üzenet küldése",
     fConsent: "Elfogadom, hogy a nevemet, e-mail-címemet és üzenetemet a válaszadáshoz kezeld.",
@@ -51,7 +51,7 @@ const T = {
     f1t: "Daten bleiben bei dir", f1: "Alles bleibt auf deinem Handy. Kein Server, kein Konto.",
     f2t: "Keine Werbung", f2: "Kein Tracking, keine Werbeprofile, keine unnötigen Berechtigungen.",
     f3t: "Mit Lehrerblick", f3: "Mit KI entwickelt, aber jede App plane, teste und pflege ich selbst.",
-    live: "Verfügbar", dev: "In Arbeit", play: "Google Play", privacy: "Datenschutz",
+    fAll: "Alle", fAllSubj: "Alle Fächer", fEmpty: "In dieser Kategorie gibt es noch keine App.", fLabel: "Filter", live: "Verfügbar", dev: "In Arbeit", play: "Google Play", privacy: "Datenschutz",
     contactLead: "Frage, Fehler oder Idee? Schreib auf Deutsch, Ungarisch oder Englisch.",
     fName: "Name", fEmail: "Deine E-Mail", fMsg: "Nachricht", fSend: "Nachricht senden",
     fConsent: "Ich bin einverstanden, dass Name, E-Mail und Nachricht zur Beantwortung verarbeitet werden.",
@@ -77,7 +77,7 @@ const T = {
     f1t: "Your data stays put", f1: "Everything stays on your phone. No server, no account.",
     f2t: "No ads", f2: "No tracking, no ad profiles, no needless permissions.",
     f3t: "A teacher's eye", f3: "Built with AI, but I design, test and maintain every app myself.",
-    live: "Available", dev: "In progress", play: "Google Play", privacy: "Privacy",
+    fAll: "All", fAllSubj: "All subjects", fEmpty: "No apps in this category yet.", fLabel: "Filter", live: "Available", dev: "In progress", play: "Google Play", privacy: "Privacy",
     contactLead: "Question, bug or idea? Write in English, German or Hungarian.",
     fName: "Name", fEmail: "Your email", fMsg: "Message", fSend: "Send message",
     fConsent: "I agree that my name, email and message are used to reply to me.",
@@ -124,6 +124,37 @@ function setSize(i) {
     b.setAttribute("aria-pressed", String(Number(b.dataset.size) === i)));
 }
 
+/* ---------- Alkalmazások: szűrés címkék szerint ---------- */
+const filter = { topic: "all", subject: "all" };
+
+function renderApps(lang, t) {
+  const list = document.getElementById("app-list");
+  const box = document.getElementById("filters");
+  if (!list) return;
+  const chip = (kind, val, label, on, n) =>
+    `<button type="button" data-f="${kind}" data-v="${val}" aria-pressed="${on}">${label}${n != null ? ` <small>${n}</small>` : ""}</button>`;
+  const count = topic => APPS.filter(a => a.matches(topic, "all")).length;
+
+  if (box) {
+    let html = `<div class="chips" role="group" aria-label="${t.fLabel}">` +
+      chip("topic", "all", t.fAll, filter.topic === "all", APPS.length) +
+      Object.keys(TOPICS).map(k => chip("topic", k, tr(TOPICS[k], lang), filter.topic === k, count(k))).join("") +
+      `</div>`;
+    if (filter.topic === "edu") {
+      const used = Object.keys(SUBJECTS).filter(s => APPS.some(a => a.topic === "edu" && a.subjects.includes(s)));
+      if (used.length) html += `<div class="chips sub-chips" role="group">` +
+        chip("subject", "all", t.fAllSubj, filter.subject === "all") +
+        used.map(s => chip("subject", s, tr(SUBJECTS[s], lang), filter.subject === s,
+          APPS.filter(a => a.matches("edu", s)).length)).join("") + `</div>`;
+    }
+    box.innerHTML = html;
+  }
+  const shown = APPS.filter(a => a.matches(filter.topic, filter.subject));
+  list.innerHTML = shown.length
+    ? shown.map(a => a.card(lang, t)).join("")
+    : `<p class="empty">${t.fEmpty}</p>`;
+}
+
 function render(lang) {
   const t = T[lang];
   document.documentElement.lang = lang;
@@ -139,8 +170,7 @@ function render(lang) {
     a.href = u.pathname.split("/").pop() + u.search + u.hash;
   });
 
-  const list = document.getElementById("app-list");
-  if (list) list.innerHTML = APPS.map(a => a.card(lang, t)).join("");
+  renderApps(lang, t);
 
   const subject = document.querySelector("[name=_subject]");
   if (subject) subject.value = t.fSubject;
@@ -206,6 +236,14 @@ document.addEventListener("DOMContentLoaded", () => {
     showTab();
   });
   window.addEventListener("popstate", showTab);
+  /* Szűrőgombok */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button[data-f]");
+    if (!b) return;
+    filter[b.dataset.f] = b.dataset.v;
+    if (b.dataset.f === "topic") filter.subject = "all";
+    renderApps(lang, T[lang]);
+  });
   setSize(Number(store.get("size") ?? 0));
   setupForm();
   setupPhoto();
