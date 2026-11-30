@@ -1,5 +1,6 @@
 /* =========================================================
    APPOK – új app = egy új `new App({...})` a lista végén.
+   Címke: topic ("edu"/"life") + subjects (tantárgykódok).
    Nem kell új HTML-fájl: az adatvédelmi oldal is ebből készül
    (privacy.html?app=<id>).
    ========================================================= */
@@ -7,9 +8,31 @@
 /* Ha egy nyelv hiányzik, angolra, majd magyarra esik vissza */
 const tr = (o, lang) => (o && (o[lang] || o.en || o.hu)) || "";
 
+/* CÍMKÉK – témakör és tantárgy. Új tantárgy = egy új sor itt. */
+const TOPICS = {
+  edu:  { hu: "Oktatás",          de: "Bildung",         en: "Education" },
+  life: { hu: "Oktatáson kívüli", de: "Alltag",          en: "Everyday life" }
+};
+const SUBJECTS = {
+  nemet:       { hu: "Német",        de: "Deutsch",      en: "German" },
+  angol:       { hu: "Angol",        de: "Englisch",     en: "English" },
+  magyar:      { hu: "Magyar",       de: "Ungarisch",    en: "Hungarian" },
+  matek:       { hu: "Matematika",   de: "Mathematik",   en: "Maths" },
+  tortenelem:  { hu: "Történelem",   de: "Geschichte",   en: "History" },
+  informatika: { hu: "Informatika",  de: "Informatik",   en: "IT" },
+  altalanos:   { hu: "Tantárgyfüggetlen", de: "Fächerübergreifend", en: "Any subject" }
+};
+
 class App {
-  constructor({ id, name, color, status, platform, play = "", image = "", appLang, desc, data }) {
-    Object.assign(this, { id, name, color, status, platform, play, image, appLang, desc, data });
+  constructor({ id, name, color, status, platform, topic = "life", subjects = [], play = "", image = "", appLang, desc, data }) {
+    Object.assign(this, { id, name, color, status, platform, topic, subjects, play, image, appLang, desc, data });
+  }
+
+  /* Szűrés: topic = "all" | "edu" | "life", subject = "all" | tantárgykód */
+  matches(topic, subject) {
+    if (topic !== "all" && this.topic !== topic) return false;
+    if (topic === "edu" && subject !== "all" && !this.subjects.includes(subject)) return false;
+    return true;
   }
 
   /* Kártya az Appok fülön */
@@ -25,7 +48,11 @@ class App {
       <article class="app" style="--c:${this.color}">
         <div class="shot">${pic}</div>
         <div class="body">
-          <p class="status ${this.status}">${this.status === "live" ? t.live : t.dev}</p>
+          <p class="tags">
+            <span class="status ${this.status}">${this.status === "live" ? t.live : t.dev}</span>
+            <span class="tag">${tr(TOPICS[this.topic], lang)}</span>
+            ${this.subjects.map(s => `<span class="tag">${tr(SUBJECTS[s], lang)}</span>`).join("")}
+          </p>
           <h3>${this.name}</h3>
           <p>${tr(this.desc, lang)}</p>
           <p class="meta">${this.platform} · ${tr(this.appLang, lang)}</p>
@@ -62,6 +89,8 @@ const APPS = [
     color: "#0b6e4f",
     status: "dev",
     platform: "Android",
+    topic: "life",          // "edu" = Oktatás, "life" = Oktatáson kívüli
+    subjects: [],           // csak "edu"-nál, pl. ["nemet"] – kódok fent a SUBJECTS-ben
     image: "",  // képernyőkép, pl. "assets/img/atalany.png"
     appLang: { hu: "magyar", de: "Ungarisch", en: "Hungarian" },
     desc: {
@@ -96,6 +125,8 @@ const APPS = [
     color: "#b3123e",
     status: "live",
     platform: "Android",
+    topic: "edu",
+    subjects: ["nemet"],
     play: "https://play.google.com/store/apps/details?id=...",
     appLang: { hu: "német, magyar", de: "Deutsch, Ungarisch", en: "German, Hungarian" },
     desc: { hu: "...", de: "...", en: "..." },
